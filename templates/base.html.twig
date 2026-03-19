@@ -11,9 +11,18 @@
     <h1 class="text-2xl font-bold">
         <a href="{{ path('home') }}">AnimeBash</a>
     </h1>
-<nav class="space-x-4">
+<nav class="space-x-4 flex items-center">
         <a href="{{ path('home') }}" class="hover:text-indigo-200 transition-colors font-medium">Каталог</a>
-        <a href="{{ path('feedback') }}" class="hover:text-indigo-200 transition-colors font-medium">Опитування</a>
+        
+        {% if app.user %}
+            <a href="{{ path('feedback') }}" class="hover:text-indigo-200 transition-colors font-medium">Опитування</a>
+            <span class="text-sm text-indigo-300 ml-4 border-l pl-4 border-indigo-400">Привіт, {{ app.user.email }}</span>
+            <a href="{{ path('app_logout') }}" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm transition-colors ml-2">Вийти</a>
+        
+        {% else %}
+            <a href="{{ path('app_login') }}" class="hover:text-indigo-200 transition-colors font-medium">Увійти</a>
+            <a href="{{ path('app_register') }}" class="bg-indigo-500 hover:bg-indigo-400 px-3 py-1 rounded text-sm transition-colors">Реєстрація</a>
+        {% endif %}
     </nav>
 </header>
 
